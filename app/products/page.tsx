@@ -3,11 +3,13 @@
 import { Product } from '@/types/product'
 import { formatPrice } from '@/lib/utils'
 import { useCart } from '@/contexts/CartContext'
+import { useToast } from '@/contexts/ToastContext'
 import { useState } from 'react'
 import Link from 'next/link'
 
 export default function ProductsPage() {
   const { addToCart } = useCart()
+  const { showToast } = useToast()
   const [addingProductId, setAddingProductId] = useState<number | null>(null)
 
   const products: Product[] = [
@@ -17,11 +19,17 @@ export default function ProductsPage() {
   ]
 
   const handleAddToCart = async (product: Product) => {
-    setAddingProductId(product.id)
-    addToCart(product)
-    // Simulate async operation for better UX
-    await new Promise((resolve) => setTimeout(resolve, 300))
-    setAddingProductId(null)
+    try {
+      setAddingProductId(product.id)
+      addToCart(product)
+      // Simulate async operation for better UX
+      await new Promise((resolve) => setTimeout(resolve, 300))
+      showToast(`${product.name} added to cart!`, 'success')
+    } catch (error) {
+      showToast('Failed to add product to cart', 'error')
+    } finally {
+      setAddingProductId(null)
+    }
   }
 
   return (

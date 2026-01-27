@@ -2,6 +2,7 @@
 
 import { useParams, useRouter } from 'next/navigation'
 import { useCart } from '@/contexts/CartContext'
+import { useToast } from '@/contexts/ToastContext'
 import { Product } from '@/types/product'
 import { formatPrice } from '@/lib/utils'
 import { useState } from 'react'
@@ -36,6 +37,7 @@ export default function ProductDetailPage() {
   const params = useParams()
   const router = useRouter()
   const { addToCart } = useCart()
+  const { showToast } = useToast()
   const [addingToCart, setAddingToCart] = useState(false)
 
   const productId = parseInt(params.id as string)
@@ -56,10 +58,16 @@ export default function ProductDetailPage() {
   }
 
   const handleAddToCart = async () => {
-    setAddingToCart(true)
-    addToCart(product)
-    await new Promise((resolve) => setTimeout(resolve, 300))
-    setAddingToCart(false)
+    try {
+      setAddingToCart(true)
+      addToCart(product)
+      await new Promise((resolve) => setTimeout(resolve, 300))
+      showToast(`${product.name} added to cart!`, 'success')
+    } catch (error) {
+      showToast('Failed to add product to cart', 'error')
+    } finally {
+      setAddingToCart(false)
+    }
   }
 
   return (

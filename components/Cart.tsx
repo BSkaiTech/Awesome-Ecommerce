@@ -1,18 +1,30 @@
 'use client'
 
 import { useCart } from '@/contexts/CartContext'
+import { useToast } from '@/contexts/ToastContext'
 import { formatPrice } from '@/lib/utils'
 
 export default function Cart() {
   const { items, removeFromCart, updateQuantity, clearCart, getTotalPrice } =
     useCart()
+  const { showToast } = useToast()
+
+  const handleRemoveFromCart = (productId: number, productName: string) => {
+    removeFromCart(productId)
+    showToast(`${productName} removed from cart`, 'info')
+  }
+
+  const handleClearCart = () => {
+    clearCart()
+    showToast('Cart cleared', 'info')
+  }
 
   return (
     <div className="cart">
       <div className="cart-header">
         <h2>Shopping Cart</h2>
         {items.length > 0 && (
-          <button onClick={clearCart} className="clear-cart-btn">
+          <button onClick={handleClearCart} className="clear-cart-btn">
             Clear Cart
           </button>
         )}
@@ -55,7 +67,7 @@ export default function Cart() {
                     {formatPrice(item.price * item.quantity)}
                   </div>
                   <button
-                    onClick={() => removeFromCart(item.id)}
+                    onClick={() => handleRemoveFromCart(item.id, item.name)}
                     className="remove-btn"
                     aria-label="Remove item"
                   >
