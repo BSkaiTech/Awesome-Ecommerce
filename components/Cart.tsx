@@ -1,21 +1,76 @@
 'use client'
 
-import { useState } from 'react'
+import { useCart } from '@/contexts/CartContext'
+import { formatPrice } from '@/lib/utils'
 
 export default function Cart() {
-  const [items, setItems] = useState([])
+  const { items, removeFromCart, updateQuantity, clearCart, getTotalPrice } =
+    useCart()
 
   return (
     <div className="cart">
-      <h2>Shopping Cart</h2>
+      <div className="cart-header">
+        <h2>Shopping Cart</h2>
+        {items.length > 0 && (
+          <button onClick={clearCart} className="clear-cart-btn">
+            Clear Cart
+          </button>
+        )}
+      </div>
       {items.length === 0 ? (
-        <p>Your cart is empty</p>
+        <div className="cart-empty">
+          <p>Your cart is empty</p>
+          <a href="/products" className="browse-products-link">
+            Browse Products
+          </a>
+        </div>
       ) : (
-        <ul>
-          {items.map((item) => (
-            <li key={item.id}>{item.name}</li>
-          ))}
-        </ul>
+        <>
+          <ul className="cart-items">
+            {items.map((item) => (
+              <li key={item.id} className="cart-item">
+                <div className="cart-item-info">
+                  <h3>{item.name}</h3>
+                  <p className="cart-item-price">{formatPrice(item.price)}</p>
+                </div>
+                <div className="cart-item-controls">
+                  <div className="quantity-controls">
+                    <button
+                      onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                      className="quantity-btn"
+                      aria-label="Decrease quantity"
+                    >
+                      −
+                    </button>
+                    <span className="quantity">{item.quantity}</span>
+                    <button
+                      onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                      className="quantity-btn"
+                      aria-label="Increase quantity"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <div className="cart-item-total">
+                    {formatPrice(item.price * item.quantity)}
+                  </div>
+                  <button
+                    onClick={() => removeFromCart(item.id)}
+                    className="remove-btn"
+                    aria-label="Remove item"
+                  >
+                    Remove
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="cart-summary">
+            <div className="cart-total">
+              <strong>Total: {formatPrice(getTotalPrice())}</strong>
+            </div>
+          </div>
+        </>
       )}
     </div>
   )
