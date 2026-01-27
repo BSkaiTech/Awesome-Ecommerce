@@ -4,6 +4,7 @@ import { Product } from '@/types/product'
 import { formatPrice } from '@/lib/utils'
 import { useCart } from '@/contexts/CartContext'
 import { useState } from 'react'
+import Link from 'next/link'
 
 export default function ProductsPage() {
   const { addToCart } = useCart()
@@ -29,8 +30,10 @@ export default function ProductsPage() {
       <div className="products-grid">
         {products.map((product) => (
           <div key={product.id} className="product-card">
-            <h2>{product.name}</h2>
-            <p>{formatPrice(product.price)}</p>
+            <Link href={`/products/${product.id}`} className="product-link">
+              <h2>{product.name}</h2>
+              <p>{formatPrice(product.price)}</p>
+            </Link>
             <button
               onClick={() => handleAddToCart(product)}
               disabled={addingProductId === product.id}
