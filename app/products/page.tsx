@@ -1,7 +1,7 @@
 'use client'
 
-import { Product } from '@/types/product'
 import { formatPrice } from '@/lib/utils'
+import { products } from '@/lib/products'
 import { useCart } from '@/contexts/CartContext'
 import { useToast } from '@/contexts/ToastContext'
 import { useState } from 'react'
@@ -11,12 +11,6 @@ export default function ProductsPage() {
   const { addToCart } = useCart()
   const { showToast } = useToast()
   const [addingProductId, setAddingProductId] = useState<number | null>(null)
-
-  const products: Product[] = [
-    { id: 1, name: 'Product 1', price: 29.99 },
-    { id: 2, name: 'Product 2', price: 39.99 },
-    { id: 3, name: 'Product 3', price: 49.99 },
-  ]
 
   const handleAddToCart = async (product: Product) => {
     try {

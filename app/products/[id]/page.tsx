@@ -1,47 +1,21 @@
 'use client'
 
-import { useParams, useRouter } from 'next/navigation'
+import { useParams } from 'next/navigation'
 import { useCart } from '@/contexts/CartContext'
 import { useToast } from '@/contexts/ToastContext'
-import { Product } from '@/types/product'
+import { getProductById } from '@/lib/products'
 import { formatPrice } from '@/lib/utils'
 import { useState } from 'react'
 import Link from 'next/link'
 
-// Mock product data - in a real app, this would come from an API
-const products: Product[] = [
-  {
-    id: 1,
-    name: 'Product 1',
-    description: 'High-quality product with excellent features. Perfect for everyday use.',
-    price: 29.99,
-    category: 'Electronics',
-  },
-  {
-    id: 2,
-    name: 'Product 2',
-    description: 'Premium product designed for professionals. Built to last.',
-    price: 39.99,
-    category: 'Electronics',
-  },
-  {
-    id: 3,
-    name: 'Product 3',
-    description: 'Innovative product with cutting-edge technology. A must-have item.',
-    price: 49.99,
-    category: 'Electronics',
-  },
-]
-
 export default function ProductDetailPage() {
   const params = useParams()
-  const router = useRouter()
   const { addToCart } = useCart()
   const { showToast } = useToast()
   const [addingToCart, setAddingToCart] = useState(false)
 
   const productId = parseInt(params.id as string)
-  const product = products.find((p) => p.id === productId)
+  const product = getProductById(productId)
 
   if (!product) {
     return (
