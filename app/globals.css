@@ -110,8 +110,17 @@ body {
   transition: opacity 0.2s;
 }
 
-.product-card button:hover {
+.product-card button:hover:not(:disabled) {
   opacity: 0.8;
+}
+
+.product-card button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.product-card button.loading {
+  position: relative;
 }
 
 .cart {
