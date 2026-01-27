@@ -29,9 +29,9 @@ export default function ProductsPage() {
   return (
     <div className="container">
       <h1>Products</h1>
-      <div className="products-grid">
+      <div className="products-grid" role="list">
         {products.map((product) => (
-          <div key={product.id} className="product-card">
+          <article key={product.id} className="product-card" role="listitem">
             <Link href={`/products/${product.id}`} className="product-link">
               <h2>{product.name}</h2>
               <p>{formatPrice(product.price)}</p>
@@ -40,10 +40,11 @@ export default function ProductsPage() {
               onClick={() => handleAddToCart(product)}
               disabled={addingProductId === product.id}
               className={addingProductId === product.id ? 'loading' : ''}
+              aria-label={`Add ${product.name} to cart`}
             >
               {addingProductId === product.id ? 'Adding...' : 'Add to Cart'}
             </button>
-          </div>
+          </article>
         ))}
       </div>
     </div>

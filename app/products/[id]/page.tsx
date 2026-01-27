@@ -46,12 +46,14 @@ export default function ProductDetailPage() {
 
   return (
     <div className="container">
-      <Link href="/products" className="back-link">
-        ← Back to Products
-      </Link>
-      <div className="product-detail">
+      <nav aria-label="Breadcrumb">
+        <Link href="/products" className="back-link">
+          ← Back to Products
+        </Link>
+      </nav>
+      <article className="product-detail">
         <div className="product-detail-image">
-          <div className="product-image-placeholder">
+          <div className="product-image-placeholder" role="img" aria-label={`${product.name} product image`}>
             {product.image ? (
               <img src={product.image} alt={product.name} />
             ) : (
@@ -61,10 +63,14 @@ export default function ProductDetailPage() {
         </div>
         <div className="product-detail-info">
           {product.category && (
-            <span className="product-category">{product.category}</span>
+            <span className="product-category" aria-label={`Category: ${product.category}`}>
+              {product.category}
+            </span>
           )}
           <h1>{product.name}</h1>
-          <p className="product-price">{formatPrice(product.price)}</p>
+          <p className="product-price" aria-label={`Price: ${formatPrice(product.price)}`}>
+            {formatPrice(product.price)}
+          </p>
           {product.description && (
             <div className="product-description">
               <h2>Description</h2>
@@ -76,12 +82,13 @@ export default function ProductDetailPage() {
               onClick={handleAddToCart}
               disabled={addingToCart}
               className={`add-to-cart-btn ${addingToCart ? 'loading' : ''}`}
+              aria-label={`Add ${product.name} to shopping cart`}
             >
               {addingToCart ? 'Adding to Cart...' : 'Add to Cart'}
             </button>
           </div>
         </div>
-      </div>
+      </article>
     </div>
   )
 }

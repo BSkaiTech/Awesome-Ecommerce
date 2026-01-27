@@ -8,11 +8,11 @@ export default function Header() {
   const totalItems = getTotalItems()
 
   return (
-    <header className="header">
-      <nav>
-        <Link href="/">Home</Link>
-        <Link href="/products">Products</Link>
-        <Link href="/cart" className="cart-link">
+    <header className="header" role="banner">
+      <nav role="navigation" aria-label="Main navigation">
+        <Link href="/" aria-label="Home page">Home</Link>
+        <Link href="/products" aria-label="Browse products">Products</Link>
+        <Link href="/cart" className="cart-link" aria-label={`Shopping cart with ${totalItems} items`}>
           Cart
           {totalItems > 0 && (
             <span className="cart-badge" aria-label={`${totalItems} items in cart`}>
